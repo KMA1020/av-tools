@@ -26,3 +26,5 @@ jobs:
           path: .
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Tell search engines about the pages
+        run: python3 indexnow.py || true
