@@ -1,0 +1,51 @@
+openapi: 3.0.3
+info:
+  title: BizDays & Holidays API
+  version: 1.0.0
+  description: Public holidays, business-day math and loan amortization in one fast API. Holidays for US, GB (England & Wales), CA (federal) and DE (nationwide), with observed dates.
+servers:
+  - url: https://REPLACE-WITH-WORKER-URL
+paths:
+  /holidays:
+    get:
+      summary: List public holidays for a year
+      parameters:
+        - {name: country, in: query, schema: {type: string, enum: [US, GB, CA, DE], default: US}}
+        - {name: year, in: query, schema: {type: integer, default: 2027}}
+      responses: {"200": {description: OK}}
+  /is-business-day:
+    get:
+      summary: Is a date a business day?
+      parameters:
+        - {name: date, in: query, required: true, schema: {type: string, example: "2027-07-05"}}
+        - {name: country, in: query, schema: {type: string, enum: [US, GB, CA, DE], default: US}}
+        - {name: weekend, in: query, schema: {type: string, default: "sat,sun"}}
+      responses: {"200": {description: OK}}
+  /add-business-days:
+    get:
+      summary: Add or subtract business days
+      parameters:
+        - {name: date, in: query, required: true, schema: {type: string, example: "2027-07-01"}}
+        - {name: days, in: query, required: true, schema: {type: integer, example: 5}}
+        - {name: country, in: query, schema: {type: string, enum: [US, GB, CA, DE], default: US}}
+        - {name: weekend, in: query, schema: {type: string, default: "sat,sun"}}
+      responses: {"200": {description: OK}}
+  /business-days-between:
+    get:
+      summary: Count business days between two dates
+      parameters:
+        - {name: start, in: query, required: true, schema: {type: string, example: "2027-01-01"}}
+        - {name: end, in: query, required: true, schema: {type: string, example: "2027-12-31"}}
+        - {name: country, in: query, schema: {type: string, enum: [US, GB, CA, DE], default: US}}
+        - {name: weekend, in: query, schema: {type: string, default: "sat,sun"}}
+      responses: {"200": {description: OK}}
+  /amortization:
+    get:
+      summary: Loan payment, payoff time and total interest
+      parameters:
+        - {name: principal, in: query, required: true, schema: {type: number, example: 300000}}
+        - {name: rate, in: query, required: true, description: Annual percent, schema: {type: number, example: 6.5}}
+        - {name: years, in: query, required: true, schema: {type: number, example: 30}}
+        - {name: extra, in: query, description: Extra monthly payment, schema: {type: number, default: 0}}
+        - {name: schedule, in: query, description: "Use full for the month-by-month table", schema: {type: string}}
+      responses: {"200": {description: OK}}
