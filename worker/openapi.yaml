@@ -4,7 +4,7 @@ info:
   version: 1.0.0
   description: Public holidays, business-day math and loan amortization in one fast API. Holidays for US, GB (England & Wales), CA (federal) and DE (nationwide), with observed dates.
 servers:
-  - url: https://REPLACE-WITH-WORKER-URL
+  - url: https://av-bizdays-api.avtools-run.workers.dev
 paths:
   /holidays:
     get:
