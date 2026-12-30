@@ -16,6 +16,21 @@ jobs:
         run: |
           echo "token length: ${#T}"
           echo "account id length: ${#A}"
+      - name: Register workers.dev name if missing
+        env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          B="https://api.cloudflare.com/client/v4/accounts/$A/workers/subdomain"
+          cur=$(curl -s -H "Authorization: Bearer $T" "$B")
+          echo "current: $cur" | sed -E 's/"id":"[^"]*"//'
+          if echo "$cur" | grep -q '"subdomain":"'; then echo "already set"; exit 0; fi
+          for n in avtools-run autoventures-run avrun-tools autonomous-av-run avops-run-2027; do
+            r=$(curl -s -X PUT -H "Authorization: Bearer $T" -H "Content-Type: application/json" -d "{\"subdomain\":\"$n\"}" "$B")
+            echo "$n -> $r"
+            if echo "$r" | grep -q '"success":true'; then echo "registered $n"; exit 0; fi
+          done
+          echo "could not register"; exit 0
       - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3
         with:
