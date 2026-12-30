@@ -1,1 +1,12 @@
-not run yet
+2026-12-30T02:30:35.795624Z
+download failed https://www.bls.gov/oes/special-requests/oesm25nat.zip <HTTPError 403: 'Forbidden'>
+download failed https://www.bls.gov/oes/special-requests/oesm24nat.zip <HTTPError 403: 'Forbidden'>
+BUILD FAILED: Traceback (most recent call last):
+  File "/home/runner/work/av-tools/av-tools/pay_build.py", line 153, in <module>
+    build()
+    ~~~~~^^
+  File "/home/runner/work/av-tools/av-tools/pay_build.py", line 57, in build
+    if not nat: raise RuntimeError("national file not available")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: national file not available
+
