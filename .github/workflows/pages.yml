@@ -2,11 +2,12 @@ name: Publish site
 on:
   push:
     branches: [main]
+    paths-ignore: ["pay_build_log.txt"]
   schedule:
     - cron: "17 9 * * 1"
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -20,6 +21,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Install reader for the wage data
+        run: pip install openpyxl || true
+      - name: Build the pay-data section (never fails the publish)
+        run: python3 pay_build.py || true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -28,3 +33,10 @@ jobs:
         uses: actions/deploy-pages@v4
       - name: Tell search engines about the pages
         run: python3 indexnow.py || true
+      - name: Save the build log
+        run: |
+          git config user.name "Autonomous Ventures"
+          git config user.email "actions@users.noreply.github.com"
+          git add pay_build_log.txt
+          git commit -m "Pay build log [skip ci]" || echo "no change"
+          git push || echo "push skipped"
