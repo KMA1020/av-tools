@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Business Days Calculator - Working Days Between Two Dates</title><meta name="description" content="Count Monday to Friday working days between two dates. Public holidays are not removed."><link rel="canonical" href="https://kma1020.github.io/av-tools/dates/business-days-calculator/index.html">
+<style>*{box-sizing:border-box}body{font:16px/1.55 system-ui,Segoe UI,Arial,sans-serif;margin:0;color:#1f2933;background:#f7f8fa}
+header,main,footer{max-width:760px;margin:0 auto;padding:16px}header a{color:#1f2933;font-weight:700;text-decoration:none}
+nav a{margin-right:12px;color:#2563eb;text-decoration:none}h1{font-size:1.7rem;margin:.4em 0}.card{background:#fff;border:1px solid #e4e7eb;border-radius:10px;padding:16px;margin:14px 0}
+label{display:block;margin:10px 0 4px;font-weight:600}input,select,textarea{width:100%;padding:9px;border:1px solid #cbd2d9;border-radius:6px;font:inherit}
+textarea{min-height:140px;font-family:ui-monospace,Consolas,monospace}button{background:#2563eb;color:#fff;border:0;padding:10px 16px;border-radius:6px;font:inherit;cursor:pointer;margin:10px 8px 0 0}
+.out{margin-top:12px;padding:12px;background:#eef2ff;border-radius:6px;white-space:pre-wrap;word-break:break-word}.small{color:#52606d;font-size:.9rem}
+ul.list{padding-left:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.grid a{display:block;background:#fff;border:1px solid #e4e7eb;border-radius:10px;padding:14px;text-decoration:none;color:#1f2933}.grid a span{display:block;color:#52606d;font-size:.9rem;margin-top:4px}</style></head><body><header><a href="../../index.html">Autonomous Ventures Tools</a>
+<nav><a href="../../money/">Money</a><a href="../../text/">Text and data</a><a href="../../dates/">Dates</a></nav></header><main><h1>Business Days Calculator</h1><p>Count Monday to Friday working days between two dates. Public holidays are not removed.</p><div class="card"><label for="a">Start date</label><input id="a" type="date"><label for="b">End date</label><input id="b" type="date"><button onclick="go()">Calculate</button><div class="out" id="out">Result appears here.</div></div>
+<div class="card"><h2>How it works</h2><p>Both dates are included. Saturdays and Sundays are skipped. Public holidays differ by country, so remove them yourself.</p></div><p><a href="./">More dates tools</a></p></main>
+<footer class="small">Free tools that run in your browser. Nothing you type is sent or saved. Results are estimates, not financial, legal or tax advice.</footer>
+<script>function $(i){return document.getElementById(i)}function n(i){return parseFloat($(i).value)}
+function money(x){return isFinite(x)?x.toLocaleString(undefined,{style:'currency',currency:'USD'}):'Enter valid numbers'}
+function show(t){$('out').textContent=t}function go(){var a=new Date($('a').value+'T00:00:00'),b=new Date($('b').value+'T00:00:00');if(isNaN(a)||isNaN(b)||b<a){show('Pick a start date and a later end date');return}
+var c=0;for(var d=new Date(a);d<=b;d.setDate(d.getDate()+1)){var w=d.getDay();if(w!==0&&w!==6)c++}show('Working days (Mon-Fri, both dates included): '+c+'\nSubtract any public holidays that fall in this range.')}</script></body></html>

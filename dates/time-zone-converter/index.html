@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time Zone Converter</title><meta name="description" content="Convert a date and time from one time zone to another."><link rel="canonical" href="https://kma1020.github.io/av-tools/dates/time-zone-converter/index.html">
+<style>*{box-sizing:border-box}body{font:16px/1.55 system-ui,Segoe UI,Arial,sans-serif;margin:0;color:#1f2933;background:#f7f8fa}
+header,main,footer{max-width:760px;margin:0 auto;padding:16px}header a{color:#1f2933;font-weight:700;text-decoration:none}
+nav a{margin-right:12px;color:#2563eb;text-decoration:none}h1{font-size:1.7rem;margin:.4em 0}.card{background:#fff;border:1px solid #e4e7eb;border-radius:10px;padding:16px;margin:14px 0}
+label{display:block;margin:10px 0 4px;font-weight:600}input,select,textarea{width:100%;padding:9px;border:1px solid #cbd2d9;border-radius:6px;font:inherit}
+textarea{min-height:140px;font-family:ui-monospace,Consolas,monospace}button{background:#2563eb;color:#fff;border:0;padding:10px 16px;border-radius:6px;font:inherit;cursor:pointer;margin:10px 8px 0 0}
+.out{margin-top:12px;padding:12px;background:#eef2ff;border-radius:6px;white-space:pre-wrap;word-break:break-word}.small{color:#52606d;font-size:.9rem}
+ul.list{padding-left:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.grid a{display:block;background:#fff;border:1px solid #e4e7eb;border-radius:10px;padding:14px;text-decoration:none;color:#1f2933}.grid a span{display:block;color:#52606d;font-size:.9rem;margin-top:4px}</style></head><body><header><a href="../../index.html">Autonomous Ventures Tools</a>
+<nav><a href="../../money/">Money</a><a href="../../text/">Text and data</a><a href="../../dates/">Dates</a></nav></header><main><h1>Time Zone Converter</h1><p>Convert a date and time from one time zone to another.</p><div class="card"><label for="dt">Date and time</label><input id="dt" type="datetime-local"><label for="f">From</label><select id="f"></select><label for="o">To</label><select id="o"></select><button onclick="go()">Convert</button><div class="out" id="out">Result appears here.</div></div>
+<div class="card"><h2>How it works</h2><p>Conversions use your browser's built-in time zone data, including daylight saving time.</p></div><p><a href="./">More dates tools</a></p></main>
+<footer class="small">Free tools that run in your browser. Nothing you type is sent or saved. Results are estimates, not financial, legal or tax advice.</footer>
+<script>function $(i){return document.getElementById(i)}function n(i){return parseFloat($(i).value)}
+function money(x){return isFinite(x)?x.toLocaleString(undefined,{style:'currency',currency:'USD'}):'Enter valid numbers'}
+function show(t){$('out').textContent=t}var Z=['UTC','America/New_York','America/Chicago','America/Denver','America/Los_Angeles','America/Sao_Paulo','Europe/London','Europe/Paris','Europe/Berlin','Africa/Lagos','Asia/Dubai','Asia/Kolkata','Asia/Singapore','Asia/Tokyo','Australia/Sydney','Pacific/Auckland'];
+['f','o'].forEach(function(id,k){Z.forEach(function(z){var e=document.createElement('option');e.value=z;e.textContent=z;$(id).appendChild(e)});$(id).value=k?'Europe/London':'America/Chicago'});
+function off(z,d){var p=new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(d),o={};p.forEach(function(x){o[x.type]=x.value});
+return Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute,o.second)-d.getTime()}
+function go(){var v=$('dt').value;if(!v){show('Pick a date and time');return}var m=v.match(/(\d+)-(\d+)-(\d+)T(\d+):(\d+)/);
+var guess=Date.UTC(m[1],m[2]-1,m[3],m[4],m[5]);var t=guess-off($('f').value,new Date(guess));t=guess-off($('f').value,new Date(t));
+var s=new Intl.DateTimeFormat('en-US',{timeZone:$('o').value,dateStyle:'full',timeStyle:'short'}).format(new Date(t));show($('o').value+': '+s)}</script></body></html>

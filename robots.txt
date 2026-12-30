@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kma1020.github.io/av-tools/sitemap.xml
